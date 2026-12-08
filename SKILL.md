@@ -48,11 +48,16 @@ When the user drops `story.md` + images in `Atlas/epN`, review before generating
 - Files >25 MB: SendUserFile first, then `device_commit_files` with the returned `fileUuid` (≤400 MB). Small files: stagedPath under `/mnt/user-data/outputs/`. Never ship an mp4 split into raw chunks through outputs — the first chunk gets rewritten; if chunking is unavoidable, prefix each chunk with 16 bytes and strip with `tail -c +17` on the Mac, then verify md5.
 - The Mac disk can be nearly full: check `df -h` on the mounted folder before big writes.
 
-## 5. Thumbnails (`thumb_ep4.js`)
-1280×720, same layout every episode: 2-line hook in Bebas Neue (ZH: Noto Sans CJK 900) top-left — line 1 white, line 2 amber/cyan; hero image centre-right; dark left gradient; 3 rounded mini cards bottom-left (#8 #7 #6 or 3 scene teasers). Examples: "#1 ORBITS A / DEAD STAR", "NO SUN. / BUT ALIVE?". Make EN + ZH.
+## 5. Thumbnails (`thumb_ep4.js`) — the title and cover follow ONE channel pattern
+Every episode uses the same pattern (see EP1–EP4 on the channel):
+- **Title:** `<N> <Most Terrifying X / Stages of X> (#<N> <Hook>)` — e.g. "8 Most Terrifying Objects in Space (#1 Could End Reality)", "8 Most Terrifying Things in the Deep Ocean (#1 Could Reach Our Coasts)", "10 Stages of a Planet With No Sun (#10 Could Be Alive)". Countdowns put the hook on #1; chaptered "Stages" episodes put it on the last stage. ZH follows the same shape, e.g. "沒有太陽的星球，會經歷的 10 個階段（第 10 個，可能有東西活著）".
+- **Cover = the title's (#N …) hook, in 2 lines:** line 1 white starting with "#N" ("#1 ERASES", "#1 ORBITS A", "#10 COULD BE"), line 2 amber `#FAC775` ("REALITY", "DEAD STAR", "ALIVE"). Bebas Neue 170–200 px top-left (ZH: Noto Sans CJK 900, e.g. "第10階段 / 可能有生命").
+- One hero image filling the frame (scene that matches the hook), dark gradient from the left. No extra circles or insets.
+- 3 rounded mini cards bottom-left with white border and amber Bebas "#N" labels (#8 #7 #6 for countdowns, or the stage numbers they show).
+- 1280×720 JPEG < 2 MB; make EN + ZH.
 
 ## 6. Publish kit (`EPn_publish_kit.md`)
-For each language: title, description (hook paragraph → 🔔 subscribe line with `https://www.youtube.com/@VoidAtlasDocs?sub_confirmation=1` → chapter timestamps starting 0:00 → "real science in this episode" sources → AI-use note → closing subscribe reminder → hashtags), tags, AI use: Yes. **Always include a subscribe reminder** in every title/description written for the user.
+For each language: title (same pattern as the cover — see §5), description (hook paragraph → 🔔 subscribe line with `https://www.youtube.com/@VoidAtlasDocs?sub_confirmation=1` → chapter timestamps starting 0:00 → "real science in this episode" sources → AI-use note → closing subscribe reminder → hashtags), tags, AI use: Yes. **Always include a subscribe reminder** in every title/description written for the user.
 
 ## 7. Shorts (`shorts/cards.js` + `compose.py`)
 5 vertical Shorts from the strongest scenes (full scene ≤58 s, start after the title card flash). Give each a title (ends with `#shorts`) and description with a subscribe line and "watch the full video". Suggest posting one per day at 12 PM, strongest last.
